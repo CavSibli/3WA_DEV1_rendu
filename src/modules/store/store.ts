@@ -1,8 +1,13 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector, type TypedUseSelectorHook} from "react-redux";
 import type { Dependencies } from "./dependencies";
+import authReducer from "../auth/store/authSlice";
+import userReducer from "../user/store/userSlice";
 
-const reducers = combineReducers({})
+const reducers = combineReducers({
+	auth: authReducer,
+	user: userReducer,
+})
 
 export type AppStore = ReturnType<typeof createStore>;
 export type AppState = ReturnType<typeof reducers>;
@@ -26,5 +31,13 @@ export const createStore = (config: {
     return store;
 }
 
+/**
+ * Hook typé pour dispatcher des actions
+ */
 export const useAppDispatch = () => useDispatch<AppDispatch>();
+
+/**
+ * Hook typé pour sélectionner des parties du state
+ */
+export const useAppSelector: TypedUseSelectorHook<AppState> = useSelector;
 
